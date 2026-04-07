@@ -141,19 +141,7 @@ This repository is pre-configured to avoid committing local runtime/sensitive st
 - No local ClamAV database dumps
 - No quarantine contents
 
-Before pushing:
-1. Run `git status` and verify only expected source files are staged.
-2. Confirm no local secrets exist in tracked files.
-3. Initialize a new repo and push:
-```powershell
-git init
-git add .
-git commit -m "Initial public release"
-git branch -M main
-git remote add origin https://github.com/<your-user>/<your-repo>.git
-git push -u origin main
-```
-
 ## License
 
-Add a license file before public release (MIT is a common default).
+MIT License. See LICENSE.
+
