@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antivirus</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ AV Scanner</h1>
+
+        <section>
+            <h2>Scan File</h2>
+            <input type="text" id="scan-path" placeholder="C:\path\to\file.exe" />
+            <button onclick="scanFile()">Scan</button>
+            <p id="scan-result"></p>
+        </section>
+
+        <section>
+            <h2>Quarantine File</h2>
+            <input type="text" id="quarantine-path" placeholder="C:\path\to\file.exe" />
+            <button onclick="quarantineFile()">Quarantine</button>
+            <p id="quarantine-result"></p>
+        </section>
+
+        <section>
+            <h2>Schedule Scan</h2>
+            <input type="text" id="cron-expr" placeholder="Cron expression (e.g. 0 2 * * *)" />
+            <input type="text" id="cron-path" placeholder="Directory to scan (e.g. C:\Users)" />
+            <button onclick="scheduleScan()">Schedule</button>
+            <p id="schedule-result"></p>
+        </section>
+
+        <section>
+            <h2>Signatures</h2>
+            <button onclick="updateSigs()">Update Signatures</button>
+            <p id="sigs-result"></p>
+        </section>
+    </div>
+
+    <script type="text/javascript" src="/eel.js"></script>
+    <script>
+        async function scanFile() {
+            const path = document.getElementById('scan-path').value.trim();
+            if (!path) return;
+            document.getElementById('scan-result').textContent = 'Scanning...';
+            const result = await eel.scan_file(path)();
+            const el = document.getElementById('scan-result');
+            el.textContent = result;
+            el.style.color = result === 'Clean' ? '#90ee90' : '#ff6b6b';
+        }
+
+        async function quarantineFile() {
+            const path = document.getElementById('quarantine-path').value.trim();
+            if (!path) return;
+            const result = await eel.quarantine_file(path)();
+            document.getElementById('quarantine-result').textContent = result;
+        }
+
+        async function scheduleScan() {
+            const cron = document.getElementById('cron-expr').value.trim();
+            const path = document.getElementById('cron-path').value.trim();
+            if (!cron || !path) return;
+            await eel.schedule_scan(cron, path)();
+            document.getElementById('schedule-result').textContent = `Scheduled: "${cron}" on ${path}`;
+        }
+
+        async function updateSigs() {
+            document.getElementById('sigs-result').textContent = 'Updating...';
+            const result = await eel.update_signatures()();
+            document.getElementById('sigs-result').textContent = result;
+        }
+    </script>
+</body>
+</html>

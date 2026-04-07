@@ -1,0 +1,31 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Runtime data / local state
+clamav-db/*
+!clamav-db/.gitkeep
+quarantine/*
+!quarantine/.gitkeep
+tmp-perm/
+server/data/*.json
+!server/data/.gitkeep
+
+# Local logs and temp files
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Editor/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Optional local env files
+.env
+.env.*

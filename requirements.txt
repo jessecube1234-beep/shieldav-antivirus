@@ -1,0 +1,4 @@
+eel
+pyclamd
+yara-python
+apscheduler

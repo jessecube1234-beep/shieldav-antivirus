@@ -1,0 +1,495 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #07070f;
+  min-height: 100vh;
+  padding: 30px 20px 50px;
+  color: white;
+}
+
+/* Subtle animated grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Header ─────────────────────────────── */
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.logo {
+  font-size: 3em;
+  color: #8b5cf6;
+  text-shadow: 0 0 30px rgba(139, 92, 246, 0.8), 0 0 60px rgba(139, 92, 246, 0.4);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: 2.4em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  background: linear-gradient(90deg, #8b5cf6, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tagline {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.78em;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ── Cards ──────────────────────────────── */
+.card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.05), inset 0 1px 0 rgba(255,255,255,0.04);
+  transition: border-color 0.2s;
+}
+
+.card:hover {
+  border-color: rgba(139, 92, 246, 0.4);
+}
+
+h2 {
+  font-size: 0.72em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hint {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.8em;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.muted {
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 0.82em;
+  margin-top: 10px;
+}
+
+/* ── Inputs ─────────────────────────────── */
+.input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-radius: 8px;
+  background: rgba(139, 92, 246, 0.06);
+  color: white;
+  font-size: 13px;
+  min-width: 0;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder { color: rgba(255, 255, 255, 0.2); }
+
+input:focus {
+  outline: none;
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+/* ── Buttons ────────────────────────────── */
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  color: white;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.3);
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 0 24px rgba(139, 92, 246, 0.55);
+}
+
+button:active:not(:disabled) { transform: translateY(0); }
+button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.btn-sm {
+  padding: 5px 12px;
+  font-size: 11px;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #7f1d1d, #991b1b);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.2);
+}
+
+.btn-danger:hover:not(:disabled) {
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.45);
+}
+
+.server-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.scan-progress-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 12px;
+}
+
+.scan-progress-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.scan-progress-wheel {
+  --scan-progress: 0%;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: conic-gradient(#34d399 var(--scan-progress), rgba(255, 255, 255, 0.08) 0);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 16px rgba(52, 211, 153, 0.2);
+}
+
+.scan-progress-wheel span {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #0f1119;
+  color: #d1fae5;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.scan-progress-label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.04em;
+}
+
+/* ── Results ────────────────────────────── */
+.result {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.85);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  word-break: break-all;
+  line-height: 1.5;
+}
+
+.result.clean {
+  background: rgba(52, 211, 153, 0.1);
+  border-color: rgba(52, 211, 153, 0.3);
+  color: #34d399;
+  text-shadow: 0 0 12px rgba(52, 211, 153, 0.4);
+}
+
+.warn-text {
+  color: #fbbf24;
+  font-size: 0.9em;
+  opacity: 0.85;
+}
+
+.result.threat {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.result.error {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.25);
+  color: #fbbf24;
+}
+
+.result.stopped {
+  background: rgba(148, 163, 184, 0.14);
+  border-color: rgba(148, 163, 184, 0.35);
+  color: #cbd5e1;
+}
+
+/* ── Badges ─────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-right: 6px;
+}
+
+.badge.threat {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.badge.error {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+/* ── Status pill ────────────────────────── */
+.pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.pill.on {
+  background: rgba(52, 211, 153, 0.15);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.2);
+}
+
+.pill.off {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ── Lists ──────────────────────────────── */
+.list {
+  list-style: none;
+  margin-top: 12px;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 12px;
+  gap: 8px;
+}
+
+.list li:last-child { border-bottom: none; }
+
+.list-icon {
+  color: #8b5cf6;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.list-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ── Threat log ─────────────────────────── */
+.threat-log {
+  margin-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 14px;
+}
+
+.threat-log-title {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(239, 68, 68, 0.7);
+  margin-bottom: 10px;
+}
+
+.threat-item {
+  padding: 8px 10px;
+  background: rgba(239, 68, 68, 0.07);
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.threat-path {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 2px;
+  word-break: break-all;
+}
+
+.threat-meta {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ── Bot protection proxy ───────────────── */
+.proxy-form { margin-bottom: 4px; }
+
+.proxy-route {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 11px;
+  margin-left: 6px;
+  font-weight: 400;
+}
+
+.proxy-stats {
+  font-size: 11px;
+  color: rgba(139, 92, 246, 0.8);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.proxy-stat-row {
+  display: flex;
+  gap: 20px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 6px 0;
+}
+
+.proxy-stat-row strong { color: white; }
+
+.event-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 4px;
+}
+
+.event-badge.honeypot    { background: rgba(239, 68, 68, 0.2);   color: #f87171; }
+.event-badge.bad_ua      { background: rgba(245, 158, 11, 0.2);  color: #fbbf24; }
+.event-badge.rate_limit  { background: rgba(139, 92, 246, 0.2);  color: #a78bfa; }
+.event-badge.rate_block  { background: rgba(239, 68, 68, 0.2);   color: #f87171; }
+
+/* Dial controls (scan policy) */
+.dial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+  margin-top: 6px;
+}
+
+.dial-control {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 12px 10px 10px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.dial-title {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 8px;
+}
+
+.dial-wheel {
+  --dial-progress: 0%;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: conic-gradient(#8b5cf6 var(--dial-progress), rgba(255, 255, 255, 0.12) 0);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.24);
+}
+
+.dial-wheel-inner {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #0f1119;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+
+.dial-wheel-inner strong {
+  font-size: 13px;
+  color: #fff;
+  line-height: 1;
+}
+
+.dial-wheel-inner span {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.dial-range {
+  width: 100%;
+  margin: 0 0 6px;
+  accent-color: #8b5cf6;
+}
+
+.dial-help {
+  font-size: 11px;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+@media (max-width: 720px) {
+  .dial-grid {
+    grid-template-columns: 1fr;
+  }
+}
